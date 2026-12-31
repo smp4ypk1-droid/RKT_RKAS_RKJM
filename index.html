@@ -113,6 +113,7 @@
                             <span class="login-btn-ok hidden"><span class="inline-flex items-center justify-center gap-2"><i class="fas fa-check"></i>Berhasil</span></span>
                         </button>
                     </form>
+                    <div id="login-langkah" class="hidden"></div>
 
                     <p class="text-center text-xs text-slate-500 mt-7" id="login-hint">Belum punya akun? Hubungi Administrator sekolah.</p>
                 </section>
@@ -275,7 +276,8 @@
                 <h1 class="text-base sm:text-xl font-semibold text-slate-800 truncate leading-tight" id="page-title">Dashboard RKT</h1>
             </div>
             <div class="flex items-center shrink-0 gap-1 sm:gap-3">
-                <div class="hidden sm:flex items-center text-sm font-medium text-slate-600 bg-white px-3 py-1.5 rounded-full shadow-sm border border-slate-200">
+                <label class="inline-flex items-center gap-1.5 h-9 pl-2.5 pr-1 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700" title="Tahun ajaran yang ditampilkan"><i class="fas fa-calendar text-indigo-500 text-sm" aria-hidden="true"></i><select id="pilih-tahun" aria-label="Tahun ajaran yang ditampilkan" onchange="gantiTahun_(this.value)" class="bg-transparent text-xs sm:text-sm font-semibold outline-none cursor-pointer max-w-[92px] sm:max-w-none"></select></label>
+                <div class="hidden xl:flex items-center text-sm font-medium text-slate-600 bg-white px-3 py-1.5 rounded-full shadow-sm border border-slate-200">
                     <i class="fas fa-school text-indigo-500 mr-2"></i>
                     SMP Kristen 1 YPK
                 </div>

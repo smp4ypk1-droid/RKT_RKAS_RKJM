@@ -3,7 +3,7 @@
 Repositori ini hanya berisi tampilan aplikasi. Data, akun, dan API key tetap di Google Sheets dan Apps Script.
 
 ## Pemasangan pertama
-1. Di Apps Script, ganti isi `OpenClaw.gs` dengan versi terbaru.
+1. Di Apps Script, ganti isi semua file `.gs` dengan versi terbaru.
 2. Deploy > Kelola deployment > ikon pensil > Versi baru.
    Jalankan sebagai: **Saya**. Yang memiliki akses: **Siapa saja**. Lalu Deploy dan salin URL Web App (berakhiran `/exec`).
 3. Buka `config.js`, tempel URL itu di antara tanda kutip.
