@@ -1,5 +1,5 @@
 // Menyimpan tampilan aplikasi di perangkat supaya langsung terbuka. Data sekolah tidak lewat sini.
-const VERSI = 'rktai-1a17d395c3', FILE = ["./", "app.css", "app.js", "aset/chart.min.js", "aset/font/inter.woff2", "aset/font/fa-solid-900.woff2", "aset/font/fa-brands-400.woff2", "aset/font/fa-regular-400.woff2", "manifest.webmanifest", "aset/ikon-192.png"];
+const VERSI = 'rktai-1bd591b37c', FILE = ["./", "app.css", "app.js", "aset/chart.min.js", "aset/font/inter.woff2", "aset/font/fa-solid-900.woff2", "aset/font/fa-brands-400.woff2", "aset/font/fa-regular-400.woff2", "manifest.webmanifest", "aset/ikon-192.png"];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSI).then(c => c.addAll(FILE.map(f => new Request(f, { cache: 'no-cache' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('rktai-') && x !== VERSI).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
