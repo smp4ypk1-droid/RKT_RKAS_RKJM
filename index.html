@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem RKT & RKAS Berbasis Rapor Pendidikan</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="aset/ikon-192.png">
+    <link rel="apple-touch-icon" href="aset/ikon-192.png">
+    <link rel="preconnect" href="https://script.google.com">
+    <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+    <link rel="preload" href="aset/font/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <script>try{if(localStorage.getItem('rkt_auth_token'))document.documentElement.classList.add('ada-sesi')}catch(e){}</script>
+    <link rel="stylesheet" href="app.css">
+    <script src="config.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body class="text-slate-800 antialiased h-screen overflow-hidden">
+    <div id="bar-proses" class="opacity-0" role="progressbar" aria-label="Sedang memproses" aria-hidden="true"></div>
+
+    <!-- ============================================
+         LOGIN SCREEN (split-screen style)
+         ============================================ -->
+    <div id="login-screen" class="fixed inset-0 z-40 h-screen w-screen overflow-y-auto bg-slate-50 login-bg">
+        <!-- dekorasi latar -->
+        <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+            <div class="absolute -top-40 -left-32 w-[28rem] h-[28rem] rounded-full bg-indigo-300/30 blur-3xl"></div>
+            <div class="absolute -bottom-48 -right-32 w-[32rem] h-[32rem] rounded-full bg-purple-300/30 blur-3xl"></div>
+            <div class="absolute inset-0 login-grid"></div>
+            <div class="login-bubbles">
+                <span style="--x:92.0%;--s:56px;--d:20.3s;--t:-1.0s;--g:80px;--o:0.76;--y:51%"></span>
+                <span style="--x:6.6%;--s:128px;--d:22.1s;--t:-0.8s;--g:25px;--o:0.53;--y:35%"></span>
+                <span style="--x:53.9%;--s:24px;--d:14.9s;--t:-8.4s;--g:-40px;--o:0.8;--y:79%"></span>
+                <span style="--x:56.4%;--s:18px;--d:20.3s;--t:-19.8s;--g:-60px;--o:0.77;--y:22%"></span>
+                <span style="--x:41.2%;--s:46px;--d:22.7s;--t:-13.0s;--g:40px;--o:0.88;--y:28%"></span>
+                <span style="--x:56.8%;--s:24px;--d:24.2s;--t:-9.0s;--g:40px;--o:0.83;--y:77%"></span>
+                <span style="--x:60.4%;--s:18px;--d:21.9s;--t:-11.6s;--g:80px;--o:0.68;--y:79%"></span>
+                <span style="--x:35.7%;--s:84px;--d:18.0s;--t:-3.2s;--g:80px;--o:0.65;--y:78%"></span>
+                <span style="--x:51.4%;--s:46px;--d:28.0s;--t:-20.4s;--g:-25px;--o:0.79;--y:14%"></span>
+                <span style="--x:50.1%;--s:24px;--d:16.6s;--t:-5.7s;--g:25px;--o:0.72;--y:90%"></span>
+                <span style="--x:74.4%;--s:24px;--d:23.2s;--t:-20.3s;--g:-25px;--o:0.69;--y:49%"></span>
+                <span style="--x:48.7%;--s:128px;--d:26.8s;--t:-1.8s;--g:-60px;--o:0.68;--y:65%"></span>
+                <span style="--x:6.8%;--s:24px;--d:25.2s;--t:-16.3s;--g:60px;--o:0.88;--y:41%"></span>
+                <span style="--x:86.2%;--s:68px;--d:19.6s;--t:-18.4s;--g:-25px;--o:0.62;--y:19%"></span>
+                <span style="--x:6.7%;--s:84px;--d:26.3s;--t:-3.4s;--g:-40px;--o:0.71;--y:68%"></span>
+                <span style="--x:17.0%;--s:24px;--d:20.4s;--t:-5.7s;--g:-40px;--o:0.88;--y:75%"></span>
+                <span style="--x:68.8%;--s:46px;--d:29.8s;--t:-20.3s;--g:25px;--o:0.93;--y:24%"></span>
+                <span style="--x:17.9%;--s:24px;--d:17.7s;--t:-4.1s;--g:25px;--o:0.88;--y:28%"></span>
+            </div>
+        </div>
+
+        <main class="relative min-h-full flex flex-col items-center justify-center px-4 py-10 sm:py-14">
+            <div class="w-full max-w-[420px]">
+                <!-- brand -->
+                <div class="flex flex-col items-center text-center mb-7">
+                    <div class="logo-putar-wadah mb-4">
+                        <div class="logo-sekolah logo-putar w-[76px] h-[90px]" role="img" aria-label="Logo SMP Kristen 1 YPK Jatim Malang"></div>
+                    </div>
+                    <p class="text-lg font-bold text-slate-800 tracking-tight">RKT<span class="text-indigo-600">.School For Life</span></p>
+                    <p class="text-xs text-slate-500 mt-0.5">SMP Kristen 1 YPK Malang</p>
+                </div>
+
+                <!-- kartu login -->
+                <section class="bg-white rounded-3xl shadow-xl shadow-slate-900/5 ring-1 ring-slate-900/5 p-7 sm:p-9" aria-labelledby="login-judul">
+                    <h1 id="login-judul" class="text-2xl font-bold text-slate-900 tracking-tight">Masuk</h1>
+                    <p class="text-sm text-slate-500 mt-1 mb-7">Lanjutkan penyusunan RKT &amp; RKAS sekolah Anda.</p>
+
+                    <div id="login-error" role="alert" class="hidden mb-5 flex items-start gap-2.5 text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-3"></div>
+
+                    <form id="login-form" onsubmit="handleLogin(event)" novalidate class="space-y-4">
+                        <div>
+                            <div class="relative">
+                                <input type="text" id="login-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder=" " aria-describedby="login-username-err"
+                                    class="login-input peer w-full h-14 pl-11 pr-4 pt-5 pb-1.5 rounded-xl border border-slate-300 bg-white text-[15px] text-slate-900 outline-none transition focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:focus:ring-red-500/15">
+                                <label for="login-username" class="login-label">Username</label>
+                                <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm peer-focus:text-indigo-600 transition-colors" aria-hidden="true"></i>
+                            </div>
+                            <p id="login-username-err" class="login-field-err hidden"></p>
+                        </div>
+
+                        <div>
+                            <div class="relative">
+                                <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder=" " aria-describedby="login-password-err login-caps"
+                                    class="login-input peer w-full h-14 pl-11 pr-12 pt-5 pb-1.5 rounded-xl border border-slate-300 bg-white text-[15px] text-slate-900 outline-none transition focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:focus:ring-red-500/15">
+                                <label for="login-password" class="login-label">Password</label>
+                                <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm peer-focus:text-indigo-600 transition-colors" aria-hidden="true"></i>
+                                <button type="button" onclick="togglePasswordVisibility()" id="login-password-toggle" aria-label="Tampilkan password" aria-pressed="false"
+                                    class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 inline-flex items-center justify-center">
+                                    <i id="login-password-icon" class="fas fa-eye text-sm"></i>
+                                </button>
+                            </div>
+                            <p id="login-caps" class="hidden mt-1.5 text-xs text-amber-700"><i class="fas fa-arrow-up-from-bracket mr-1"></i>Caps Lock aktif</p>
+                            <p id="login-password-err" class="login-field-err hidden"></p>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-1">
+                            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                                <input type="checkbox" id="login-remember" class="peer sr-only" checked>
+                                <span class="relative w-9 h-5 rounded-full bg-slate-300 peer-checked:bg-indigo-600 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-600 peer-focus-visible:ring-offset-2 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-4"></span>
+                                <span class="text-sm text-slate-600">Ingat saya</span>
+                            </label>
+                            <button type="button" onclick="document.getElementById('login-lupa').classList.toggle('hidden')" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800 hover:underline underline-offset-2">Lupa password?</button>
+                        </div>
+                        <div id="login-lupa" class="hidden text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 leading-relaxed">
+                            <i class="fas fa-circle-info text-indigo-500 mr-1"></i>Minta <strong>Administrator / Kepala Sekolah</strong> mereset password Anda dari menu <em>Pengguna &amp; Kolaborasi</em>. Anda akan menerima password sementara.
+                        </div>
+
+                        <button type="submit" id="login-submit" class="login-btn relative w-full h-12 mt-2 rounded-xl ai-gradient text-white text-[15px] font-semibold shadow-lg shadow-indigo-600/25 hover:shadow-xl hover:shadow-indigo-600/30 active:scale-[.99] transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-600/30 disabled:cursor-wait">
+                            <span class="login-btn-idle"><span class="inline-flex items-center justify-center gap-2">Masuk <i class="fas fa-arrow-right text-sm"></i></span></span>
+                            <span class="login-btn-loading hidden"><span class="inline-flex items-center justify-center gap-2"><span class="w-4 h-4 rounded-full border-2 border-white/40 border-t-white animate-spin"></span>Memeriksa…</span></span>
+                            <span class="login-btn-ok hidden"><span class="inline-flex items-center justify-center gap-2"><i class="fas fa-check"></i>Berhasil</span></span>
+                        </button>
+                    </form>
+
+                    <p class="text-center text-xs text-slate-500 mt-7" id="login-hint">Belum punya akun? Hubungi Administrator sekolah.</p>
+                </section>
+
+                <!-- info publik -->
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 ring-1 ring-slate-900/5 text-slate-600"><i class="fas fa-list-check text-indigo-500"></i><strong id="hero-total-kegiatan" class="text-slate-800">–</strong> kegiatan</span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 ring-1 ring-slate-900/5 text-slate-600"><i class="fas fa-circle-check text-emerald-500"></i><span><strong id="hero-persen-validasi" class="text-slate-800">–</strong>% tervalidasi</span></span>
+                    <button type="button" onclick="const k=document.getElementById('login-kalender');k.classList.toggle('hidden');this.setAttribute('aria-expanded',!k.classList.contains('hidden'))" aria-expanded="false" aria-controls="login-kalender" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 ring-1 ring-slate-900/5 text-slate-600 hover:text-indigo-700 hover:ring-indigo-300"><i class="fas fa-calendar-days text-indigo-500"></i>Kalender kegiatan<i class="fas fa-chevron-down text-[9px]"></i></button>
+                </div>
+                <div id="login-kalender" class="hidden mt-3 ai-gradient rounded-2xl p-4 text-white shadow-lg">
+                    <div id="hero-kalender-list" class="space-y-1 max-h-60 overflow-y-auto pr-1 login-panel-scroll">
+                        <p class="text-xs text-indigo-100/70 py-2">Memuat jadwal kegiatan…</p>
+                    </div>
+                </div>
+
+                <p class="text-center text-[11px] text-slate-400 mt-8">© 2026 RKT.School For Life — SMP Kristen 1 YPK</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- ============================================
+         APP SHELL (Sidebar + Main), disembunyikan sampai login berhasil
+         ============================================ -->
+    <div id="app-shell" data-menu="kiri" data-gaya="kaca" data-sembunyi="0" class="hidden h-screen w-full overflow-hidden">
+
+    <!-- Overlay gelap di belakang sidebar saat dibuka di HP/Tablet.
+         md:hidden memastikan overlay ini TIDAK PERNAH tampil di layar
+         desktop, apa pun state JS-nya. -->
+    <div id="sidebar-overlay" onclick="closeMobileSidebar()" class="fixed inset-0 bg-slate-900/60 z-20 hidden md:hidden"></div>
+
+    <!-- Sidebar: di HP/Tablet berupa panel slide-in dari kiri (fixed +
+         -translate-x-full secara default, digeser masuk lewat JS saat
+         hamburger diklik). Di layar md ke atas, sidebar statis normal
+         seperti biasa (md:translate-x-0 md:relative). -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 max-md:!w-72 max-md:max-w-[85vw] bg-slate-900 text-slate-300 flex flex-col transition-transform duration-300 -translate-x-full md:translate-x-0 md:relative z-30 md:z-20 shadow-xl">
+        <div class="h-16 flex items-center px-5 border-b border-slate-800 relative">
+            <div class="logo-sekolah w-[26px] h-[31px] min-w-[26px]" role="img" aria-label="Logo SMP Kristen 1 YPK"></div>
+            <span class="text-white font-bold text-lg tracking-wide ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">RKT<span class="text-indigo-500">.ai</span></span>
+
+            <!-- Klik: pilih posisi menu. Seret: pindahkan menu ke tepi layar. -->
+            <button type="button" id="menu-geser" onclick="if (!state._menuBaruGeser) menuPilihan_(event, this)" title="Pindahkan menu (klik atau seret)" aria-label="Pindahkan menu" class="sidebar-text ml-auto text-slate-400 hover:text-white w-8 h-8 rounded-lg flex items-center justify-center">
+                <i class="fas fa-up-down-left-right text-sm"></i>
+            </button>
+            <!-- Tombol tutup khusus HP/Tablet -->
+            <button onclick="closeMobileSidebar()" class="md:hidden text-slate-400 hover:text-white w-8 h-8 flex items-center justify-center">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+
+            <!-- Toggle Minimize Button (khusus desktop) -->
+            <button onclick="toggleSidebar()" class="hidden md:flex absolute -right-3.5 top-4.5 bg-slate-800 text-slate-400 hover:text-white border border-slate-700 rounded-full w-7 h-7 items-center justify-center focus:outline-none shadow-lg z-50 transition-colors">
+                <i id="sidebar-toggle-icon" class="fas fa-chevron-left text-[11px]"></i>
+            </button>
+        </div>
+        
+        <div class="px-3 py-5 flex-1 overflow-y-auto overflow-x-hidden">
+            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2 px-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">Menu Utama</p>
+            <nav class="space-y-1.5 mb-6">
+                <a href="#" onclick="navigate('dashboard')" id="nav-dashboard" class="flex items-center px-3 py-2.5 bg-indigo-600 text-white rounded-xl transition-all duration-300 group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-chart-pie text-lg transition-transform"></i></div>
+                    <span class="font-medium ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">Dashboard</span>
+                </a>
+                <a href="#" onclick="navigate('table')" id="nav-table" class="flex items-center px-3 py-2.5 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl transition-all duration-300 hover:translate-x-1.5 group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-table-list text-lg group-hover:text-indigo-400 transition-colors"></i></div>
+                    <span class="font-medium ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">Data RKT</span>
+                </a>
+                <a href="#" onclick="navigate('form')" id="nav-form" data-perm="editRkt" class="flex items-center px-3 py-2.5 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl transition-all duration-300 hover:translate-x-1.5 group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-plus-circle text-lg group-hover:text-indigo-400 transition-colors"></i></div>
+                    <span class="font-medium ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">Tambah RKT</span>
+                </a>
+            </nav>
+            
+            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2 px-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">Rapor Pendidikan &amp; Anggaran</p>
+            <nav class="space-y-1.5 mb-6">
+                <a href="#" onclick="navigate('rapor')" id="nav-rapor" class="flex items-center px-3 py-2.5 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl transition-all duration-300 hover:translate-x-1.5 group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-file-arrow-up text-lg text-sky-400 group-hover:scale-110 transition-transform"></i></div>
+                    <span class="font-medium ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">Analisis Rapor</span>
+                </a>
+                <a href="#" onclick="navigate('rkas')" id="nav-rkas" class="flex items-center px-3 py-2.5 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl transition-all duration-300 hover:translate-x-1.5 group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-sack-dollar text-lg text-amber-400 group-hover:scale-110 transition-transform"></i></div>
+                    <span class="font-medium ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">RKAS</span>
+                </a>
+                <a href="#" onclick="navigate('arkas')" id="nav-arkas" class="flex items-center px-3 py-2.5 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl transition-all duration-300 hover:translate-x-1.5 group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-file-invoice-dollar text-lg text-emerald-400 group-hover:scale-110 transition-transform"></i></div>
+                    <span class="font-medium ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300 flex-1">ARKAS Bulanan</span>
+                    <span id="nav-arkas-badge" class="hidden sidebar-text ml-2 min-w-[20px] h-5 px-1.5 rounded-full bg-red-500 text-white text-[10px] font-bold leading-5 text-center"></span>
+                </a>
+                <a href="#" onclick="state.arsipLihat=null; navigate('arsip')" id="nav-arsip" class="flex items-center px-3 py-2.5 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl transition-all duration-300 hover:translate-x-1.5 group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-box-archive text-lg text-teal-400 group-hover:scale-110 transition-transform"></i></div>
+                    <span class="font-medium ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">Arsip Tahunan</span>
+                </a>
+                <a href="#" onclick="navigate('rekening')" id="nav-rekening" class="flex items-center px-3 py-2.5 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl transition-all duration-300 hover:translate-x-1.5 group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-book text-lg text-amber-200 group-hover:scale-110 transition-transform"></i></div>
+                    <span class="font-medium ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">Kode Rekening</span>
+                </a>
+            </nav>
+
+            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2 px-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">AI Assistant</p>
+            <nav class="space-y-1.5">
+                <a href="#" onclick="navigate('analisis')" id="nav-analisis" data-perm="pakaiAi" class="flex items-center px-3 py-2.5 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl transition-all duration-300 hover:translate-x-1.5 group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-magnifying-glass-chart text-lg text-purple-400 group-hover:scale-110 transition-transform"></i></div>
+                    <span class="font-medium ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">Analisis Masalah</span>
+                </a>
+                <a href="#" onclick="navigate('generate')" id="nav-generate" data-perm="pakaiAi" class="flex items-center px-3 py-2.5 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl transition-all duration-300 hover:translate-x-1.5 group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-wand-magic-sparkles text-lg text-indigo-400 group-hover:scale-110 transition-transform"></i></div>
+                    <span class="font-medium ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">Smart Generate</span>
+                </a>
+            </nav>
+
+            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2 mt-6 px-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">Dokumen & Laporan</p>
+            <nav class="space-y-1.5">
+                <a href="#" onclick="navigate('dokumen')" id="nav-dokumen" class="flex items-center px-3 py-2.5 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl transition-all duration-300 hover:translate-x-1.5 group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-book-open text-lg text-violet-400 group-hover:scale-110 transition-transform"></i></div>
+                    <span class="font-medium ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">Dokumen RKT &amp; RKJM</span>
+                </a>
+                <a href="#" onclick="navigate('cetak')" id="nav-cetak" class="flex items-center px-3 py-2.5 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl transition-all duration-300 hover:translate-x-1.5 group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-print text-lg text-emerald-400 group-hover:scale-110 transition-transform"></i></div>
+                    <span class="font-medium ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">Cetak Laporan</span>
+                </a>
+                <a href="#" onclick="navigate('pengguna')" id="nav-pengguna" class="flex items-center px-3 py-2.5 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl transition-all duration-300 hover:translate-x-1.5 group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-users text-lg text-sky-400 group-hover:scale-110 transition-transform"></i></div>
+                    <span class="font-medium ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">Pengguna &amp; Kolaborasi</span>
+                </a>
+                <a href="#" onclick="navigate('pengaturan')" id="nav-pengaturan" data-perm="kelolaPengaturan" class="flex items-center px-3 py-2.5 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl transition-all duration-300 hover:translate-x-1.5 group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-cog text-lg text-slate-400 group-hover:text-white transition-colors"></i></div>
+                    <span class="font-medium ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">Pengaturan &amp; Kop</span>
+                </a>
+                <a href="#" onclick="navigate('integrasi')" id="nav-integrasi" data-perm="integrasi" class="flex items-center px-3 py-2.5 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl transition-all duration-300 hover:translate-x-1.5 group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-plug text-lg text-pink-400 group-hover:scale-110 transition-transform"></i></div>
+                    <span class="font-medium ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">AI &amp; Integrasi</span>
+                </a>
+                <a href="#" onclick="navigate('pemeliharaan')" id="nav-pemeliharaan" data-perm="pemeliharaan" class="flex items-center px-3 py-2.5 hover:bg-slate-800 hover:text-white text-slate-400 rounded-xl transition-all duration-300 hover:translate-x-1.5 group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-screwdriver-wrench text-lg text-teal-400 group-hover:scale-110 transition-transform"></i></div>
+                    <span class="font-medium ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300">Pemeliharaan</span>
+                </a>
+            </nav>
+        </div>
+        <div class="mt-auto p-4 border-t border-slate-800 overflow-hidden">
+            <button type="button" onclick="bukaProfilSaya()" title="Profil & ganti password" class="w-full flex items-center justify-center md:justify-start px-1 py-1 rounded-xl hover:bg-slate-800 text-left transition">
+                <div id="user-inisial" class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-sm min-w-[32px] ring-2 ring-slate-800 transition-all">?</div>
+                <div class="ml-3 sidebar-text whitespace-nowrap overflow-hidden transition-all duration-300 min-w-0">
+                    <p id="user-nama" class="text-sm font-medium text-white truncate">—</p>
+                    <p id="user-peran" class="text-[10px] text-slate-500 uppercase tracking-wider truncate">—</p>
+                </div>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Menu posisi atas / bawah (gaya dock). Isinya dibuat dari menu samping oleh dockBangun_(). -->
+    <nav id="dock" class="hidden" aria-label="Menu utama"><div id="dock-isi"></div></nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden bg-slate-50 relative">
+        <!-- Header -->
+        <header class="h-14 sm:h-16 shrink-0 glass-panel border-b border-slate-200 flex items-center justify-between gap-2 px-3 sm:px-6 lg:px-8 z-10 shadow-sm">
+            <div class="flex items-center min-w-0 flex-1">
+                <button onclick="toggleMobileSidebar()" aria-label="Buka menu" class="md:hidden shrink-0 w-10 h-10 -ml-1 mr-1 rounded-xl text-slate-500 hover:text-slate-700 hover:bg-slate-100 focus:outline-none inline-flex items-center justify-center">
+                    <i class="fas fa-bars text-lg"></i>
+                </button>
+                <h1 class="text-base sm:text-xl font-semibold text-slate-800 truncate leading-tight" id="page-title">Dashboard RKT</h1>
+            </div>
+            <div class="flex items-center shrink-0 gap-1 sm:gap-3">
+                <div class="hidden sm:flex items-center text-sm font-medium text-slate-600 bg-white px-3 py-1.5 rounded-full shadow-sm border border-slate-200">
+                    <i class="fas fa-school text-indigo-500 mr-2"></i>
+                    SMP Kristen 1 YPK
+                </div>
+                <button type="button" onclick="bukaFormRapat()" title="Rapat online / video call (Google Meet)" aria-label="Buat rapat online Google Meet" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-red-50 text-red-600 border border-red-100 hover:bg-red-100 text-xs font-semibold"><i class="fas fa-video"></i><span class="hidden lg:inline">Rapat</span></button>
+                <button id="sync-status" type="button" onclick="mulaiSync_()" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold bg-slate-100 text-slate-600 border-slate-200"><span class="w-2 h-2 rounded-full bg-slate-400"></span>Offline</button>
+                <div id="sync-online" class="hidden items-center pl-2" aria-label="Anggota tim yang sedang online"></div>
+                <div class="relative">
+                    <button id="sync-bell" type="button" onclick="toggleFeed_()" aria-haspopup="true" aria-expanded="false" aria-label="Aktivitas tim" class="relative w-9 h-9 rounded-full text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition inline-flex items-center justify-center">
+                        <i class="fas fa-bell"></i>
+                        <span id="sync-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">0</span>
+                    </button>
+                    <div id="sync-panel" class="hidden absolute right-0 top-11 w-[22rem] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl ring-1 ring-slate-900/10 overflow-hidden z-50">
+                        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between"><p class="text-sm font-bold text-slate-800">Aktivitas tim</p><span class="text-[11px] text-slate-400">diperbarui otomatis</span></div>
+                        <div id="sync-feed" class="max-h-96 overflow-y-auto divide-y divide-slate-100"><p class="px-4 py-8 text-center text-sm text-slate-400">Belum ada aktivitas tim sejak Anda masuk.</p></div>
+                        <button type="button" onclick="tutupFeed_(); state.penggunaTab='aktivitas'; navigate('pengguna')" class="w-full px-4 py-2.5 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 border-t border-slate-100">Lihat semua aktivitas</button>
+                    </div>
+                </div>
+                <button onclick="handleLogout()" title="Keluar" aria-label="Keluar" class="flex items-center justify-center text-sm font-medium text-slate-500 hover:text-red-600 transition w-9 h-9 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-full hover:bg-red-50">
+                    <i class="fas fa-arrow-right-from-bracket sm:mr-2"></i><span id="header-username" class="hidden sm:inline">Keluar</span>
+                </button>
+            </div>
+        </header>
+        <div id="rapat-banner" class="hidden" role="status" aria-live="polite"></div>
+
+        <!-- Dynamic View Container -->
+        <div class="flex-1 overflow-auto p-4 sm:p-6 lg:p-8 relative" id="main-container">
+            <!-- View content will be injected here -->
+        </div>
+    </main>
+
+    </div>
+    <!-- END APP SHELL -->
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-3"></div>
+
+    <!-- AI Loading Modal -->
+    <div id="ai-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 transform scale-95 transition-transform duration-300 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 ai-gradient"></div>
+            <div class="text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-indigo-50 text-indigo-600 mb-6 relative">
+                    <i class="fas fa-robot text-3xl z-10"></i>
+                    <div class="absolute inset-0 border-4 border-indigo-200 rounded-full animate-ping opacity-75"></div>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2" id="ai-modal-title">AI Sedang Menganalisis</h3>
+                <p class="text-slate-500 text-sm mb-6" id="ai-modal-desc">Memproses data mutu pendidikan dan menyusun rencana operasional yang konkret...</p>
+                <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                    <div id="ai-modal-bar" class="ai-gradient h-2 rounded-full w-2/3 animate-pulse transition-all duration-500"></div>
+                </div>
+                <button id="ai-modal-stop" onclick="state.batchCancel = true; this.disabled = true; this.textContent = 'Menghentikan setelah item ini…';" class="hidden mt-5 px-4 py-2 text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-lg hover:bg-red-100 transition">
+                    <i class="fas fa-stop mr-1"></i> Hentikan Proses
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Result Modal (Analysis/Improvement) -->
+    <div id="ai-result-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center opacity-0 transition-opacity duration-300 p-3">
+        <div id="ai-result-panel" class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[92vh] flex flex-col transform scale-95 transition-transform duration-300">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50 rounded-t-2xl">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full ai-gradient flex items-center justify-center text-white mr-3 shadow-md">
+                        <i id="ai-result-ikon" class="fas fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div>
+                        <h3 id="ai-result-judul" class="font-bold text-slate-800">Rekomendasi AI Assistant</h3>
+                        <p class="text-xs text-slate-500" id="ai-result-subtitle">Hasil analisis berbasis Rapor Pendidikan</p>
+                    </div>
+                </div>
+                <button onclick="closeAIResultModal()" class="text-slate-400 hover:text-slate-600 transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 overflow-y-auto flex-1" id="ai-result-content">
+                <!-- Content injected via JS -->
+            </div>
+            
+            <div class="p-4 sm:p-6 border-t border-slate-100 bg-slate-50 rounded-b-2xl flex flex-col sm:flex-row gap-3 justify-between sm:items-center">
+                <div id="ai-result-catatan" class="text-xs text-slate-500 flex items-center">
+                    <i class="fas fa-circle-info mr-1 text-indigo-400"></i>
+                    Harap verifikasi rekomendasi ini dengan kondisi nyata sekolah.
+                </div>
+                <div id="ai-result-actions" class="flex flex-wrap gap-2 justify-end">
+                    <button onclick="closeAIResultModal()" class="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 font-medium transition text-sm">Batal</button>
+                    <button id="btn-apply-ai" class="px-4 py-2 ai-gradient text-white rounded-lg hover:shadow-lg hover:opacity-90 font-medium transition text-sm flex items-center">
+                        <i class="fas fa-check mr-2"></i> Terapkan Rekomendasi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kalender Kegiatan Detail Popup (tampil saat item kalender di layar
+         login diklik). Terpisah dari ai-result-modal karena dipakai
+         SEBELUM login juga, dengan gaya lebih ringkas/elegan. -->
+    <div id="kalender-detail-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center opacity-0 transition-opacity duration-300 p-4" onclick="if(event.target === this) closeKalenderDetail()">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full transform scale-95 transition-transform duration-300 overflow-hidden">
+            <div class="ai-gradient p-6 text-white relative">
+                <button onclick="closeKalenderDetail()" class="absolute top-4 right-4 text-white/70 hover:text-white transition">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+                <div class="w-14 h-14 rounded-xl bg-white/15 backdrop-blur-sm flex flex-col items-center justify-center mb-3">
+                    <div id="kalender-detail-bulan" class="text-[10px] uppercase tracking-wider leading-none">–</div>
+                    <div id="kalender-detail-tanggal" class="text-xl font-bold leading-none mt-1">–</div>
+                </div>
+                <p id="kalender-detail-tanggal-lengkap" class="text-xs text-indigo-100"></p>
+            </div>
+            <div class="p-6">
+                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Kegiatan</p>
+                <h3 id="kalender-detail-kegiatan" class="font-bold text-slate-800 mb-4 leading-snug"></h3>
+                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Standar Nasional Pendidikan</p>
+                <p id="kalender-detail-snp" class="text-sm text-slate-600 mb-5"></p>
+                <button onclick="closeKalenderDetail()" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-medium text-sm transition">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pop-up konfirmasi (dipakai ulang: hapus arsip, pulihkan, dsb.).
+         z-[60] agar tampil di atas modal lain. -->
+    <div id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-judul" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm opacity-0 transition-opacity duration-200">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden transform scale-95 transition-transform duration-200">
+            <div class="p-6">
+                <div class="flex items-start gap-4">
+                    <div id="confirm-ikon" class="w-12 h-12 rounded-full flex items-center justify-center text-xl shrink-0"></div>
+                    <div class="min-w-0 flex-1">
+                        <h3 id="confirm-judul" class="text-lg font-bold text-slate-800"></h3>
+                        <div id="confirm-pesan" class="text-sm text-slate-600 mt-1 leading-relaxed"></div>
+                    </div>
+                </div>
+                <div id="confirm-detail" class="mt-4"></div>
+                <label id="confirm-opsi-wrap" class="hidden mt-4 flex items-center gap-2 text-sm text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" id="confirm-opsi" class="w-4 h-4 accent-indigo-600"><span id="confirm-opsi-label"></span>
+                </label>
+            </div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+                <button id="confirm-batal" class="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 font-medium text-sm">Batal</button>
+                <button id="confirm-ok" class="px-4 py-2 rounded-lg font-semibold text-sm text-white"></button>
+            </div>
+        </div>
+    </div>
+
+<div id="pembuka" aria-hidden="true"><i class="logo-sekolah"></i></div>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})</script>
+</body>
+</html>
